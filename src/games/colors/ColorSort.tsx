@@ -118,6 +118,9 @@ export function ColorSort() {
             <div className="text-center mb-2 font-bold text-stone-700">
               Sisa {remaining.length} benda
             </div>
+            <p className="text-center text-xs sm:text-sm text-stone-600 mb-3">
+              Tarik benda ke keranjang, atau <b>tap benda</b> lalu <b>tap keranjang</b>.
+            </p>
 
             {/* Baskets */}
             <div className="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3 mb-6">

@@ -98,6 +98,9 @@ export function CountTheFruit() {
             <div className="text-center mb-2 font-bold text-stone-700">
               Soal {idx + 1} / {ROUNDS}
             </div>
+            <p className="text-center text-xs sm:text-sm text-stone-600 mb-3">
+              Tarik angka ke keranjang, atau <b>tap angka</b> lalu <b>tap keranjang</b>.
+            </p>
 
             {/* Fruit area */}
             <div className="flex justify-center mb-6">

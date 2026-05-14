@@ -73,7 +73,7 @@ function makeRounds(): Round[] {
 export function LetterMatch() {
   const game = getGame("letter-match")!;
   const island = getIsland(game.islandId)!;
-  const [rounds, setRounds] = useState<Round[]>(() => makeRounds());
+  const [rounds] = useState<Round[]>(() => makeRounds());
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [mistakes, setMistakes] = useState(0);
@@ -122,6 +122,9 @@ export function LetterMatch() {
             <div className="text-center mb-2 font-bold text-stone-700">
               Soal {idx + 1} / {ROUNDS}
             </div>
+            <p className="text-center text-xs sm:text-sm text-stone-600 mb-3">
+              Tarik huruf ke kotak gambar, atau <b>tap huruf</b> lalu <b>tap kotak</b>.
+            </p>
 
             <div className="flex justify-center mb-6">
               <Droppable

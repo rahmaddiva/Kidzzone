@@ -1,9 +1,13 @@
 import clsx from "clsx";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useKidStore } from "@/store/kidStore";
+import { useAuthStore } from "@/store/authStore";
 import { useSound } from "@/hooks/useSound";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { FeedbackButton } from "@/components/feedback/FeedbackButton";
+import { ALL_GAMES } from "@/data/islands";
+import type { GameId } from "@/types";
 
 interface TopBarProps {
   title?: string;
@@ -14,13 +18,25 @@ interface TopBarProps {
 
 export function TopBar({ title, showBack, backTo, className }: TopBarProps) {
   const nav = useNavigate();
+  const location = useLocation();
   const activeKid = useKidStore((s) => s.activeKid);
+  const user = useAuthStore((s) => s.user);
   const { toggleMute } = useSound();
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     setMuted(useSoundMuted());
   }, []);
+
+  // Detect kalau halaman saat ini adalah halaman game (/main/<gameId>)
+  const currentGameId = useMemo<GameId | undefined>(() => {
+    const match = location.pathname.match(/^\/main\/([^/]+)/);
+    if (!match) return undefined;
+    const slug = match[1];
+    return ALL_GAMES.find((g) => g.id === slug)?.id;
+  }, [location.pathname]);
+
+  const showQuickFeedback = !!currentGameId && !!user;
 
   return (
     <header
@@ -52,6 +68,13 @@ export function TopBar({ title, showBack, backTo, className }: TopBarProps) {
             <span className="text-2xl leading-none">{activeKid.avatar}</span>
             <span className="font-semibold text-bark">{activeKid.name}</span>
           </div>
+        )}
+        {showQuickFeedback && (
+          <FeedbackButton
+            variant="icon"
+            presetCategory="bug"
+            presetGameId={currentGameId}
+          />
         )}
         <motion.button
           whileTap={{ scale: 0.9 }}

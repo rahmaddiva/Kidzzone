@@ -118,6 +118,9 @@ export function AnimalHabitat() {
             <div className="text-center mb-2 font-bold text-stone-700">
               Sisa {remaining.length} hewan
             </div>
+            <p className="text-center text-xs sm:text-sm text-stone-600 mb-3">
+              Tarik hewan ke habitatnya, atau <b>tap hewan</b> lalu <b>tap habitat</b>.
+            </p>
 
             {/* Habitats */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">

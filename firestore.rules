@@ -5,8 +5,10 @@
 // 2. Salin isi file ini ke editor rules.
 // 3. Klik "Publish".
 //
-// Aturan: setiap orang tua hanya bisa membaca/menulis data di bawah
-// dokumen mereka sendiri (parents/{uid mereka}).
+// Aturan:
+// - Setiap orang tua hanya bisa membaca/menulis data di bawah dokumen mereka sendiri (parents/{uid mereka}).
+// - Collection feedback bisa di-CREATE oleh user login (dengan validasi),
+//   tapi tidak bisa di-READ/UPDATE/DELETE oleh klien — hanya developer via Firebase Console.
 
 rules_version = '2';
 service cloud.firestore {
@@ -21,6 +23,24 @@ service cloud.firestore {
       match /{document=**} {
         allow read, write: if request.auth != null && request.auth.uid == parentId;
       }
+    }
+
+    // Feedback dari orang tua — wajib login.
+    // Validasi field di sisi server: parentId match dengan uid, kategori valid,
+    // rating 1-5, message 5-500 karakter.
+    match /feedback/{id} {
+      allow create: if request.auth != null
+                    && request.resource.data.parentId == request.auth.uid
+                    && request.resource.data.message is string
+                    && request.resource.data.message.size() >= 5
+                    && request.resource.data.message.size() <= 500
+                    && request.resource.data.category in ['saran', 'bug', 'usul-konten', 'lainnya']
+                    && request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.status == 'new';
+      // Klien tidak bisa baca/edit/hapus feedback. Developer kelola via Console.
+      allow read, update, delete: if false;
     }
 
     // Tolak akses ke koleksi lain secara default.

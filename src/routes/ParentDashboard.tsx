@@ -6,6 +6,7 @@ import { TopBar } from "@/components/layout/TopBar";
 import { BigButton } from "@/components/ui/BigButton";
 import { Modal } from "@/components/ui/Modal";
 import { Stars } from "@/components/ui/Stars";
+import { FeedbackButton } from "@/components/feedback/FeedbackButton";
 import { useAuthStore } from "@/store/authStore";
 import { useKidStore } from "@/store/kidStore";
 import { storage } from "@/lib/storage";
@@ -138,6 +139,12 @@ export function ParentDashboard() {
               </button>
             </div>
           )}
+        </section>
+
+        {/* Feedback section */}
+        <section>
+          <h2 className="font-display text-2xl text-bark mb-3">Bantu Kami</h2>
+          <FeedbackButton variant="card" />
         </section>
       </div>
 

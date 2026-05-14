@@ -117,3 +117,32 @@ export interface GameMeta {
   emoji: string;
   islandId: IslandId;
 }
+
+export type FeedbackCategory = "saran" | "bug" | "usul-konten" | "lainnya";
+
+export interface FeedbackContext {
+  route: string;
+  gameId?: GameId;
+  ageGroup?: AgeGroup;
+}
+
+export interface FeedbackMetadata {
+  userAgent: string;
+  viewport: string;
+  appVersion: string;
+  language: string;
+}
+
+export interface FeedbackEntry {
+  parentId: string;
+  email: string | null;
+  displayName: string | null;
+  category: FeedbackCategory;
+  rating: number; // 1-5
+  message: string;
+  context: FeedbackContext;
+  metadata: FeedbackMetadata;
+  kidsCount: number;
+  status: "new" | "read" | "in-progress" | "done";
+  createdAt: number;
+}
