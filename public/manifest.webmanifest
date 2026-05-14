@@ -1,0 +1,21 @@
+{
+  "name": "KidzZone — Belajar Sambil Bermain",
+  "short_name": "KidzZone",
+  "description": "Website edukasi interaktif untuk anak TK & SD. Belajar huruf, angka, sains, sejarah, dan banyak lagi sambil bermain.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8E7",
+  "theme_color": "#FFD23F",
+  "lang": "id",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "kids", "games"]
+}
